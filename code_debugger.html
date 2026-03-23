@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFixer AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>🤖 BugBuster</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="btn-icon" title="Toggle Theme">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Panel - Code Editor -->
+        <div class="left-panel">
+            <div class="editor-header">
+                <select id="languageSelect" class="language-select">
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="csharp">C#</option>
+                </select>
+                <div class="editor-actions">
+                    <button id="analyzeBtn" class="btn btn-primary">🔍 Analyze Errors</button>
+                    <button id="runBtn" class="btn btn-success">▶️ Run Code</button>
+                    <button id="fixBtn" class="btn btn-warning">🔧 Fix Code</button>
+                    <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
+                </div>
+            </div>
+
+            <!-- Sample Code Examples -->
+            <div class="examples-section">
+                <span class="examples-label">Try Examples:</span>
+                <button class="btn-example" data-example="python_division">Python Division Error</button>
+                <button class="btn-example" data-example="js_syntax">JS Syntax Error</button>
+                <button class="btn-example" data-example="python_indent">Python Indentation</button>
+                <button class="btn-example" data-example="js_null">JS Null Error</button>
+            </div>
+
+            <!-- Code Editor -->
+            <div class="code-editor-wrapper">
+                <div class="line-numbers" id="lineNumbers"></div>
+                <textarea id="codeEditor" class="code-editor" placeholder="Paste your code here or try an example..." spellcheck="false"></textarea>
+            </div>
+
+            <!-- Output Console -->
+            <div class="console-section">
+                <div class="console-header">
+                    <span>📊 Output Console</span>
+                    <button id="clearOutput" class="btn-small">Clear</button>
+                </div>
+                <div id="consoleOutput" class="console-output"></div>
+            </div>
+        </div>
+
+        <!-- Right Panel - AI Chat -->
+        <div class="right-panel">
+            <div class="chat-header">
+                <h2>💬 AI Assistant</h2>
+                <span class="status-indicator">● Online</span>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-content">
+                        <strong>AI Assistant:</strong><br>
+                        👋 Hi! I'm your AI Code Assistant. I can help you find and fix errors in Python, JavaScript, Java, C++, and C#. Paste your code in the editor and click 'Analyze Errors' or 'Run Code' to get started!
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask me about your code...">
+                <button id="sendBtn" class="btn-send">➤</button>
+            </div>
+        </div>
+    </div>
+    <!-- Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Syntax Highlighter -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

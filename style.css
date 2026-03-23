@@ -1,0 +1,654 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2196F3;
+    --secondary-color: #4CAF50;
+    --error-color: #f44336;
+    --warning-color: #ff9800;
+    --success-color: #4CAF50;
+    --bg-color: #f5f5f5;
+    --panel-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #e0e0e0;
+    --code-bg: #f8f9fa;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --panel-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #333333;
+    --code-bg: #2d2d2d;
+}
+
+/* Header */
+.app-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.btn-icon {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.btn-icon:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+/* Main Container */
+.main-container {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    max-width: 1800px;
+    margin: 0 auto;
+    height: calc(100vh - 80px);
+}
+
+/* Left Panel */
+.left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.language-select {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--warning-color);
+    color: white;
+}
+
+.btn-secondary {
+    background: #757575;
+    color: white;
+}
+
+/* Examples Section */
+.examples-section {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.examples-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.btn-example {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-example:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Code Editor */
+.code-editor-wrapper {
+    display: flex;
+    flex: 1;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--code-bg);
+}
+
+.line-numbers {
+    padding: 1rem 0.5rem;
+    background: #e8e8e8;
+    color: #666;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: right;
+    user-select: none;
+    min-width: 40px;
+}
+
+body.dark-mode .line-numbers {
+    background: #252525;
+    color: #888;
+}
+
+.code-editor {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    outline: none;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    background: var(--code-bg);
+    color: var(--text-color);
+    resize: none;
+    tab-size: 4;
+}
+
+/* Console Section */
+.console-section {
+    margin-top: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #333;
+    color: white;
+    padding: 0.5rem 1rem;
+}
+
+.btn-small {
+    padding: 0.3rem 0.6rem;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.console-output {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 1rem;
+    min-height: 100px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.output-success {
+    color: #4CAF50;
+}
+
+.output-error {
+    color: #ff4444;
+}
+
+.output-warning {
+    color: #ffaa00;
+}
+
+/* Right Panel - Chat */
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.chat-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.status-indicator {
+    color: var(--success-color);
+    font-size: 0.9rem;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.message {
+    max-width: 80%;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-message {
+    align-self: flex-start;
+}
+
+.user-message {
+    align-self: flex-end;
+}
+
+.message-content {
+    padding: 1rem;
+    border-radius: 18px;
+    line-height: 1.6;
+}
+
+.ai-message .message-content {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.user-message .message-content {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+body.dark-mode .ai-message .message-content {
+    background: #1a237e;
+    color: #90caf9;
+}
+
+body.dark-mode .user-message .message-content {
+    background: #1b5e20;
+    color: #a5d6a7;
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 0.3rem;
+    padding: 0 0.5rem;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 1rem;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #666;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-10px);
+    }
+}
+
+.chat-input-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border-color);
+}
+
+.chat-input {
+    flex: 1;
+    padding: 0.8rem;
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    outline: none;
+    font-size: 0.9rem;
+    background: var(--code-bg);
+    color: var(--text-color);
+}
+
+.btn-send {
+    width: 45px;
+    height: 45px;
+    border: none;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-send:hover {
+    transform: scale(1.1);
+}
+
+/* Code in messages */
+.code-snippet {
+    background: #2d2d2d;
+    color: #d4d4d4;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+    overflow-x: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .main-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-panel, .right-panel {
+        min-height: 400px;
+    }
+
+    .editor-actions {
+        width: 100%;
+    }
+
+    .btn {
+        flex: 1;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--code-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+/* 💬 AI Message Styling — Blue Theme Polished */
+.ai-message {
+  background: linear-gradient(145deg, #1a237e, #0d47a1);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+  border-radius: 16px;
+  margin: 10px 0;
+  padding: 14px 18px;
+  color: #e3f2fd;
+  box-shadow: 0 4px 15px rgba(33,150,243,0.25);
+  animation: fadeIn 0.35s ease-in-out;
+  transition: all 0.3s ease;
+}
+
+.ai-message:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(33,150,243,0.35);
+}
+
+.ai-message .ai-header {
+  font-weight: 700;
+  color: #90caf9;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+}
+
+.ai-message .ai-body {
+  line-height: 1.6;
+  color: #e1f5fe;
+}
+
+.ai-message pre {
+  background: #0d1117;
+  border-left: 3px solid #2196f3;
+  border-radius: 10px;
+  padding: 10px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.ai-message code {
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  color: #80d8ff;
+}
+
+/* ✨ Typing Indicator — Blue Glow */
+.typing-indicator {
+  display: flex;
+  gap: 5px;
+  padding: 10px 14px;
+  background: #0d47a1;
+  border-radius: 12px;
+  width: fit-content;
+  margin: 10px auto;
+  box-shadow: 0 0 10px rgba(33,150,243,0.4);
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  background: #64b5f6;
+  border-radius: 50%;
+  animation: typingBlink 1.4s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBlink {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CODE EDITOR FIXED LINE NUMBERS ===== */
+.line-numbers {
+  display: flex;
+  flex-direction: column; /* ✅ ensures vertical numbering */
+  justify-content: flex-start;
+  padding: 1rem 0.5rem;
+  background: #e8e8e8;
+  color: #666;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: right;
+  user-select: none;
+  min-width: 40px;
+  white-space: pre;
+}
+
+body.dark-mode .line-numbers {
+  background: #252525;
+  color: #888;
+}
+/* ==============================
+   ⚙️ Layout Improvements
+   ============================== */
+
+/* Make the left (code) panel dominate the screen */
+.left-panel {
+  flex: 2.2; /* More space for coding */
+}
+
+/* Right panel (AI chat) slightly smaller */
+.right-panel {
+  flex: 1; /* Balanced with editor */
+}
+
+/* Make the code editor (compiler box) taller */
+.code-editor-wrapper,
+.editor-container {
+  height: 550px; /* Increased height for more visible code */
+  transition: height 0.3s ease-in-out;
+}
+
+/* Make the console smaller but still readable */
+.console-section {
+  margin-top: 0.8rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.console-output {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1rem;
+  min-height: 70px; /* Smaller console height */
+  max-height: 150px; /* Reduced max height */
+  overflow-y: auto;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Smooth transition for resizing */
+.left-panel, .right-panel {
+  transition: flex 0.4s ease, height 0.3s ease;
+}
+
+/* Keep layout responsive */
+@media (max-width: 1024px) {
+  .main-container {
+    flex-direction: column;
+  }
+
+  .left-panel, .right-panel {
+    width: 100%;
+    min-height: 400px;
+  }
+
+  .code-editor-wrapper {
+    height: 400px;
+  }
+
+  .console-output {
+    max-height: 120px;
+  }
+}
