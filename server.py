@@ -18,7 +18,7 @@ load_dotenv(dotenv_path=env_path)
 # --------------------------
 app = Flask(__name__)
 CORS(app)
-
+#chages done to add it on git properly.
 # --------------------------
 # Environment Variables
 # --------------------------
